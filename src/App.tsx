@@ -142,7 +142,7 @@ function Hero() {
                 <div className="ring-spin absolute left-1/2 top-1/2 aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2" />
               </div>
               <div className="absolute inset-0 overflow-hidden rounded-[1.6rem] bg-zinc-900">
-                <img src="/kais.jpg" alt="Portrait of Kais Ben Hadj Hassen" className="h-full w-full object-cover object-top" />
+                <img src="/kais.webp" alt="Portrait of Kais Ben Hadj Hassen" className="h-full w-full object-cover object-top" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07070d]/70 via-transparent to-transparent" />
               </div>
             </div>
