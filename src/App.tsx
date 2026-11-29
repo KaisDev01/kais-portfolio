@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import {
   ArrowRight, ArrowUpRight, Download, Mail, MapPin, Copy, Check, Command, Menu, X,
-  Brain, Sparkles, Server, LayoutTemplate, Database, GraduationCap, Languages, HeartHandshake, Bot,
+  Brain, Code2, Cloud, Layers, LineChart, Wrench, LayoutTemplate, Database, GraduationCap, Languages, HeartHandshake, Bot,
 } from 'lucide-react'
-import { profile, stats, experience, projects, skills, marquee, education, languages } from './data'
+import { profile, stats, experience, projects, skills, marquee, education, languages, interests, featured } from './data'
 import { NeuralCanvas, Cursor, Magnetic, Tilt, Typewriter, Counter, Reveal, SectionTitle, spotlightMove, Github, Linkedin } from './components/fx'
 import AgentChat from './components/AgentChat'
 import CommandPalette from './components/CommandPalette'
@@ -18,7 +18,7 @@ const nav = [
   { id: 'contact', label: 'Contact' },
 ]
 
-const skillIcons = { brain: Brain, sparkles: Sparkles, server: Server, layout: LayoutTemplate, database: Database } as const
+const skillIcons = { brain: Brain, code: Code2, layout: LayoutTemplate, database: Database, cloud: Cloud, layers: Layers, chart: LineChart, wrench: Wrench } as const
 
 function Navbar() {
   const { scrollYProgress } = useScroll()
@@ -224,7 +224,10 @@ function About() {
                   <span key={l.name} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-zinc-200">{l.name} <span className="text-zinc-500">· {l.level}</span></span>
                 ))}
               </div>
-              <p className="mt-5 flex items-start gap-2 text-sm text-zinc-400"><HeartHandshake size={16} className="mt-0.5 shrink-0 text-pink-400" /> Volunteer at AVAPACS, supporting cancer patients in Sousse.</p>
+              <p className="mb-3 mt-6 flex items-center gap-2 font-display font-semibold text-white"><HeartHandshake size={18} className="text-pink-400" /> Interests</p>
+              <ul className="space-y-1.5 text-sm text-zinc-400">
+                {interests.map((it) => <li key={it} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-pink-400" />{it}</li>)}
+              </ul>
             </div>
           </Reveal>
         </div>
@@ -244,7 +247,7 @@ function ExperienceSection() {
           {experience.map((e, i) => {
             const isOpen = open === i
             return (
-              <Reveal key={e.project} delay={i * 0.05}>
+              <Reveal key={e.company + e.period} delay={i * 0.05}>
                 <div className="relative pl-10 sm:pl-14">
                   <span className={`absolute left-0 top-6 grid h-6 w-6 place-items-center rounded-full border-2 transition sm:h-8 sm:w-8 ${isOpen ? 'border-cyan-300 bg-cyan-400/20' : 'border-violet-500/60 bg-[#07070d]'}`}>
                     <span className={`h-2 w-2 rounded-full ${isOpen ? 'bg-cyan-300' : 'bg-violet-400'}`} />
@@ -253,7 +256,7 @@ function ExperienceSection() {
                     <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full flex-col gap-2 p-6 text-left sm:flex-row sm:items-center sm:justify-between" aria-expanded={isOpen}>
                       <div>
                         <p className="font-display text-xl font-semibold text-white">{e.role}</p>
-                        <p className="text-sm text-zinc-400">{e.company} · <span className="text-violet-300">{e.project}</span></p>
+                        <p className="text-sm text-zinc-400"><span className="text-violet-300">{e.company}</span>{e.where && <> · {e.where}</>}</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-zinc-300">{e.period}</span>
@@ -290,17 +293,17 @@ function ExperienceSection() {
 function Projects() {
   return (
     <section id="projects" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-28">
-      <SectionTitle kicker="selected work" title={<>Projects that <span className="text-gradient">think</span>.</>} sub="From voice-driven marketplaces to agents that write specs." />
+      <SectionTitle kicker="selected work" title={<>Projects that <span className="text-gradient">think</span>.</>} sub="From voice-driven marketplaces to agents that write specs and models that predict churn." />
 
       <Reveal>
         <div onMouseMove={spotlightMove} className="spotlight mb-8 grid items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-2">
           <div>
             <span className="rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1 text-xs font-semibold text-white">Featured · Live architecture</span>
-            <h3 className="mt-5 font-display text-3xl font-bold text-white sm:text-4xl">El-Las</h3>
-            <p className="mt-2 text-lg text-violet-200">Voice-first AI marketplace</p>
-            <p className="mt-4 text-zinc-400">{projects[0].description}</p>
+            <h3 className="mt-5 font-display text-3xl font-bold text-white sm:text-4xl">{featured.name}</h3>
+            <p className="mt-2 text-lg text-violet-200">{featured.tagline}</p>
+            <p className="mt-4 text-zinc-400">{featured.description}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {['.NET 8', 'Semantic Kernel', 'LangChain', 'MCP', 'GPT-4o', 'Claude Sonnet', 'Whisper', 'React Native'].map((t) => (
+              {featured.tags.map((t) => (
                 <span key={t} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-zinc-300">{t}</span>
               ))}
             </div>
@@ -309,8 +312,8 @@ function Projects() {
         </div>
       </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {projects.slice(1).map((p, i) => (
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((p, i) => (
           <Reveal key={p.name} delay={i * 0.1} className="h-full">
             <Tilt className="group flex flex-col rounded-3xl p-7">
               <div className={`mb-6 h-1.5 w-16 rounded-full bg-gradient-to-r ${p.accent} transition-all duration-500 group-hover:w-full`} />

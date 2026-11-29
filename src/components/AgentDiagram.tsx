@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Mic, Brain, Search, Users, LifeBuoy, Database, Plug } from 'lucide-react'
 
-// Animated architecture of El-Las: voice → orchestrator → agents → MCP / RAG
+// Animated architecture of the voice AI marketplace: voice â†’ orchestrator â†’ agents â†’ MCP / RAG
 const agents = [
   { label: 'Search', icon: Search, x: 18 },
   { label: 'Matching', icon: Users, x: 50 },
@@ -67,10 +67,10 @@ export default function AgentDiagram() {
       ))}
 
       <motion.div className="absolute left-[30%] top-[84%] -translate-x-1/2" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.7 }}>
-        <Node icon={Plug} label="MCP servers" sub="listings · bookings" />
+        <Node icon={Plug} label="MCP servers" sub="listings Â· bookings" />
       </motion.div>
       <motion.div className="absolute left-[70%] top-[84%] -translate-x-1/2" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.8 }}>
-        <Node icon={Database} label="RAG · vectors" sub="text-embedding-3" />
+        <Node icon={Database} label="RAG Â· vectors" sub="embeddings" />
       </motion.div>
     </div>
   )

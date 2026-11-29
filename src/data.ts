@@ -1,34 +1,34 @@
 export const profile = {
   name: 'Kais Ben Hadj Hassen',
   firstName: 'Kais',
-  title: '.NET Software Engineer · Agentic AI & RAG',
+  title: 'Software Engineer · .NET & Generative AI',
   location: 'Sofia, Bulgaria',
   email: 'kais.belhadjhassen@gmail.com',
   github: 'https://github.com/KaisDev01',
   linkedin: 'https://www.linkedin.com/in/kais-ben-hadj-hassen-22355a21b/',
   cv: '/Kais-Ben-Hadj-Hassen-CV.pdf',
   roles: [
-    'AI agents with Semantic Kernel',
+    'multi-agent systems with Semantic Kernel',
     'RAG pipelines that actually answer',
     'MCP servers for real business tools',
-    'clean N-Layer .NET backends',
+    'clean, tested N-Layer .NET backends',
     'Blazor & Angular frontends',
   ],
   summary:
-    "I'm a .NET software engineer (C#, ASP.NET Core, Blazor) focused on building applications powered by generative AI: AI agents, RAG, LLM orchestration (OpenAI, Azure OpenAI, Claude) and prompt engineering. I bring solid experience with N-Layer architectures, Angular, CI/CD pipelines, cloud and Docker deployments. Freelancing from Sofia and always up for the next challenge.",
+    'Software engineer with 4 years of experience in the Microsoft ecosystem (.NET, C#, ASP.NET Core, Blazor Server & WebAssembly) and generative AI. I build reliable AI products on clean, tested backends: multi-agent systems, RAG pipelines, MCP servers and prompt engineering with Azure OpenAI, GPT-4o and Claude. Comfortable across the stack with Angular, SQL Server and Azure DevOps.',
 }
 
 export const stats = [
-  { value: 3, suffix: '+', label: 'Years shipping .NET' },
-  { value: 4, suffix: '', label: 'Production projects' },
-  { value: 5, suffix: '+', label: 'LLMs orchestrated' },
-  { value: 2, suffix: '', label: 'Working languages' },
+  { value: 4, suffix: '+', label: 'Years of experience' },
+  { value: 4, suffix: '', label: 'Companies & clients' },
+  { value: 60, suffix: '%', label: 'Shorter bug lifespan' },
+  { value: 3, suffix: '', label: 'Spoken languages' },
 ]
 
 export type Experience = {
   role: string
   company: string
-  project: string
+  where?: string
   period: string
   points: string[]
   stack: string[]
@@ -38,50 +38,56 @@ export const experience: Experience[] = [
   {
     role: '.NET & Agentic AI Engineer',
     company: 'Freelance',
-    project: 'El-Las',
     period: 'Mar 2026 — Present',
     points: [
-      'Designed and built El-Las, a P2P rental & services marketplace driven by a voice AI assistant.',
-      'Multi-agent architecture: an orchestrator routing to specialised agents (search, matchmaking, support) with Semantic Kernel and LangChain.',
-      'MCP (Model Context Protocol) servers exposing business tools to the agents: listings, bookings, profiles.',
-      'RAG pipeline: embeddings, vector store and semantic search over the listings catalogue.',
-      'N-Layer .NET backend with a dedicated AI layer, REST API, SQL Server and an Expo React Native mobile app.',
+      'Designed and built a peer-to-peer rental and services marketplace driven by a voice AI assistant.',
+      'Architected a multi-agent system in which an orchestrator routes requests to specialised search, matchmaking and support agents (Semantic Kernel, LangChain).',
+      'Built MCP servers exposing business tools (listings, bookings, profiles) to the agents.',
+      'Implemented a RAG pipeline with embeddings, a vector store and semantic search over the listings catalogue.',
+      'Integrated voice interaction with Whisper speech-to-text and GPT-4o / Claude for understanding and replies.',
+      'Developed an N-Layer .NET 8 backend with a dedicated AI layer, REST API and SQL Server, plus an Expo React Native mobile app.',
     ],
-    stack: ['.NET 8', 'ASP.NET Core', 'Semantic Kernel', 'LangChain', 'MCP', 'OpenAI', 'Claude', 'SQL Server', 'React Native'],
+    stack: ['.NET 8', 'C#', 'Semantic Kernel', 'LangChain', 'MCP', 'RAG', 'GPT-4o', 'Claude', 'Whisper', 'SQL Server', 'React Native'],
   },
   {
-    role: '.NET & AI Software Engineer',
+    role: 'Full Stack .NET & AI Engineer',
     company: 'DevNewTech',
-    project: 'Penlyzard',
-    period: 'Nov 2023 — Mar 2026',
+    period: 'Apr 2023 — Feb 2026',
     points: [
-      'Enterprise platform that uses generative AI to automate writing functional specifications for business and project teams.',
-      'Agentic workflows chaining analysis, drafting and validation to produce technical docs, diagrams and business schemas.',
-      'N-Layer architecture, xUnit tests, Azure CI/CD and data-access optimisation (MySQL, EF Core).',
+      'Led functional design and entity modelling, and implemented a layered (N-Layer) architecture.',
+      'Designed agentic workflows chaining analysis, drafting and validation to generate specifications, diagrams and business schemas.',
+      'Wrote and optimised prompts to generate text, images, graphs and structured data with Azure OpenAI and other models.',
+      'Built a secure document portal with role-based access control, an admin panel, and interfaces to view, download or receive documents by email (.NET, Angular).',
+      'Designed and modelled SQL Server and MySQL databases, and optimised data access with EF Core.',
+      'Covered core and advanced features with xUnit tests.',
+      'Set up CI/CD with GitHub Actions, deployed and maintained the platform on Azure, and took part in Agile ceremonies (Daily Scrum, retrospectives).',
     ],
-    stack: ['.NET 8', 'Blazor WASM', 'Azure OpenAI', 'GPT-4o', 'EF Core', 'MySQL', 'xUnit', 'GitHub Actions'],
+    stack: ['.NET', 'C#', 'Blazor WASM', 'Angular', 'Azure OpenAI', 'SQL Server', 'MySQL', 'Entity Framework', 'xUnit', 'GitHub Actions', 'IIS', 'Azure'],
   },
   {
-    role: 'Full Stack .NET & Angular Developer',
-    company: 'DevNewTech',
-    project: 'Talent Portal',
+    role: 'Data Scientist Intern',
+    company: 'Crewmeister by ATOSS Aloud GmbH',
+    where: 'Munich, Germany (Remote)',
     period: 'Apr 2023 — Oct 2023',
     points: [
-      'Secure HR document portal with encrypted access to contracts and payslips.',
-      'Role-based access control (RBAC), admin dashboard and SQL Server data modelling.',
+      'Designed and optimised data pipelines, automating ETL processes and reducing bug lifespan by 60% with real-time alerts.',
+      'Developed and analysed Looker Studio dashboards, optimising billing and increasing monthly revenue by €30,000.',
+      'Created a data connector with Google Apps Script for cost-effective KPI visualisation, then moved KPI queries to an on-demand model, reducing BigQuery billing by 70%.',
+      'Developed a Weibull time-to-event RNN model for customer churn prediction, achieving a concordance index of 89%.',
     ],
-    stack: ['.NET Core', 'C#', 'Angular', 'TypeScript', 'SQL Server', 'Entity Framework'],
+    stack: ['Apache Airflow', 'BigQuery', 'Looker Studio', 'Google Apps Script', 'Python'],
   },
   {
-    role: 'Software Engineering Intern',
+    role: '.NET Developer Intern',
     company: 'Cydista',
-    project: 'Prosiria',
     period: 'Jul 2022 — Feb 2023',
     points: [
-      'CLI and web tool generating complete .NET web service solutions following "The Standard" architecture.',
-      'AI agent inferring database schemas from business entities; Docker containerisation and CI/CD.',
+      'Analysed requirements and wrote the functional scoping, technical specifications and physical architecture.',
+      'Designed an architecture based on The Standard, with generation templates for entities, services, controllers and brokers.',
+      'Developed an AI model inferring entity attributes from entity names, with dynamic expressions.',
+      'Set up a Docker environment for automated generation and deployment of web services, with CLI logging.',
     ],
-    stack: ['.NET', 'C#', 'Blazor WASM', 'SQL Server', 'Docker', 'Generative AI'],
+    stack: ['.NET', 'C#', 'Blazor WASM', 'SQL Server', 'Entity Framework', 'xUnit', 'Docker', 'AI'],
   },
 ]
 
@@ -94,61 +100,74 @@ export type Project = {
   metric: string
 }
 
+export const featured = {
+  name: 'Voice AI Marketplace',
+  tagline: 'Freelance · 2026 — present',
+  description:
+    'A peer-to-peer rental & services marketplace where a voice assistant does the heavy lifting. An orchestrator agent routes requests to search, matchmaking and support agents that reach real data through MCP servers and a RAG layer. Whisper handles speech, GPT-4o and Claude handle understanding and replies.',
+  tags: ['.NET 8', 'Semantic Kernel', 'LangChain', 'MCP', 'RAG', 'GPT-4o', 'Claude', 'Whisper', 'React Native'],
+}
+
 export const projects: Project[] = [
   {
-    name: 'El-Las',
-    tagline: 'Voice-first AI marketplace',
+    name: 'AI Spec Generator',
+    tagline: 'DevNewTech',
     description:
-      'A P2P rental & services marketplace where a voice assistant does the heavy lifting. An orchestrator agent delegates to search, matchmaking and support agents that reach real data through MCP servers and a RAG layer.',
-    tags: ['Multi-agent', 'MCP', 'RAG', 'Whisper', 'React Native'],
-    accent: 'from-violet-500 to-fuchsia-500',
-    metric: 'Orchestrator + 3 specialised agents',
-  },
-  {
-    name: 'Penlyzard',
-    tagline: 'Specs written by agents',
-    description:
-      'Enterprise platform that turns business needs into functional specifications. Agentic workflows analyse, draft and validate — then output technical documentation, diagrams and business schemas.',
-    tags: ['Azure OpenAI', 'Blazor', 'Agentic workflows', 'CI/CD'],
+      'Agentic workflows that chain analysis, drafting and validation to generate functional specifications, diagrams and business schemas — with prompts tuned for text, images, graphs and structured data.',
+    tags: ['Azure OpenAI', 'Blazor', 'Agentic workflows', 'Azure'],
     accent: 'from-cyan-400 to-blue-500',
-    metric: 'Analysis → Draft → Validate pipeline',
+    metric: 'Analysis → Draft → Validate',
   },
   {
-    name: 'Talent Portal',
-    tagline: 'Secure HR documents',
+    name: 'Secure Document Portal',
+    tagline: 'DevNewTech',
     description:
-      'An HR portal giving employees encrypted access to contracts and payslips, with fine-grained RBAC and an admin dashboard on top of a carefully modelled SQL Server database.',
-    tags: ['Angular', '.NET Core', 'RBAC', 'SQL Server'],
+      'A document portal with role-based access control and an admin panel, where users view, download or receive their documents by email. Backed by carefully modelled SQL Server data and xUnit tests.',
+    tags: ['Angular', '.NET', 'RBAC', 'SQL Server'],
     accent: 'from-emerald-400 to-teal-500',
-    metric: 'Encrypted, role-based access',
+    metric: 'Role-based, tested, on Azure',
   },
   {
-    name: 'Prosiria',
-    tagline: 'Generate whole .NET services',
+    name: 'Churn Prediction & KPIs',
+    tagline: 'Crewmeister · Data Science',
     description:
-      'CLI + web tool that scaffolds complete .NET web services following "The Standard". An AI agent infers database schemas straight from business entities.',
-    tags: ['CLI', 'Blazor', 'Docker', 'Generative AI'],
+      'Automated ETL pipelines with real-time alerts, Looker Studio dashboards that lifted monthly revenue by €30K, and a Weibull time-to-event RNN predicting customer churn.',
+    tags: ['Airflow', 'BigQuery', 'Looker Studio', 'RNN'],
+    accent: 'from-violet-400 to-fuchsia-500',
+    metric: '89% concordance · −70% BigQuery bill',
+  },
+  {
+    name: '.NET Service Generator',
+    tagline: 'Cydista',
+    description:
+      'Templates following The Standard that generate entities, services, controllers and brokers, an AI model inferring entity attributes from names, and Dockerised automated deployment.',
+    tags: ['The Standard', 'Blazor', 'Docker', 'AI'],
     accent: 'from-amber-400 to-pink-500',
-    metric: 'Entities in, full solution out',
+    metric: 'Entities in, full service out',
   },
 ]
 
 export const skills: { group: string; icon: string; items: string[] }[] = [
-  { group: 'AI & Agents', icon: 'brain', items: ['AI Agents', 'RAG', 'MCP', 'Semantic Kernel', 'LangChain', 'Multi-agent systems', 'Tool calling', 'Vector databases', 'Prompt Engineering'] },
-  { group: 'Models', icon: 'sparkles', items: ['GPT-4o', 'GPT-4o mini', 'Claude Sonnet', 'Azure OpenAI', 'Whisper', 'Embeddings'] },
-  { group: 'Backend', icon: 'server', items: ['C# / .NET 8', 'ASP.NET Core', 'REST APIs', 'EF Core', 'Python', 'Java'] },
-  { group: 'Frontend', icon: 'layout', items: ['Blazor', 'Angular', 'React Native', 'TypeScript'] },
-  { group: 'Data & DevOps', icon: 'database', items: ['SQL Server', 'MySQL', 'MongoDB', 'Docker', 'Kubernetes', 'Azure DevOps', 'CI/CD'] },
+  { group: 'AI & Agents', icon: 'brain', items: ['Semantic Kernel', 'LangChain', 'Multi-agent systems', 'MCP', 'RAG', 'Tool calling', 'Vector databases', 'Prompt Engineering', 'Azure OpenAI', 'GPT-4o', 'Claude', 'Whisper'] },
+  { group: 'Languages', icon: 'code', items: ['C#', 'TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'] },
+  { group: 'Frameworks', icon: 'layout', items: ['.NET 8', 'ASP.NET Core', 'Blazor Server & WASM', 'Entity Framework Core', 'Angular', 'React Native (Expo)'] },
+  { group: 'Databases', icon: 'database', items: ['SQL Server', 'MySQL', 'MongoDB', 'Firebase', 'BigQuery'] },
+  { group: 'Cloud & DevOps', icon: 'cloud', items: ['Azure', 'Docker', 'Kubernetes', 'GitHub Actions', 'Azure DevOps', 'Jenkins', 'IIS'] },
+  { group: 'Architecture & Testing', icon: 'layers', items: ['N-Layer', 'The Standard', 'REST APIs', 'xUnit'] },
+  { group: 'Data', icon: 'chart', items: ['Apache Airflow', 'BigQuery', 'Looker Studio', 'Google Apps Script', 'ETL pipelines', 'Churn modelling'] },
+  { group: 'Methods & Tools', icon: 'wrench', items: ['Agile / Scrum', 'Git', 'Visual Studio', 'Power BI'] },
 ]
 
-export const marquee = ['.NET 8', 'C#', 'Semantic Kernel', 'LangChain', 'MCP', 'RAG', 'GPT-4o', 'Claude', 'Azure OpenAI', 'Whisper', 'Blazor', 'Angular', 'React Native', 'TypeScript', 'SQL Server', 'Docker', 'Kubernetes', 'GitHub Actions']
+export const marquee = ['.NET 8', 'C#', 'Semantic Kernel', 'LangChain', 'MCP', 'RAG', 'GPT-4o', 'Claude', 'Azure OpenAI', 'Whisper', 'Blazor', 'Angular', 'React Native', 'TypeScript', 'SQL Server', 'Azure', 'Docker', 'Kubernetes', 'GitHub Actions', 'BigQuery']
 
 export const education = [
-  { title: 'Software Engineering Degree', school: 'École Polytechnique de Sousse', year: '2023' },
-  { title: 'Baccalaureate in Mathematics', school: 'Lycée Pilote de Sousse', year: '2018' },
+  { title: 'Computer Science Engineering Degree', school: 'École Polytechnique de Sousse', year: '2023' },
 ]
 
 export const languages = [
-  { name: 'English', level: 'Professional', pct: 85 },
-  { name: 'French', level: 'Professional', pct: 90 },
+  { name: 'English', level: 'Bilingual' },
+  { name: 'French', level: 'Bilingual' },
+  { name: 'Arabic', level: 'Native' },
 ]
+
+export const interests = ['Volunteering at AVAPACS, supporting cancer patients in Sousse', 'Sports', 'Environment']

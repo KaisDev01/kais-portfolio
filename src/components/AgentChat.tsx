@@ -1,27 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Bot, Send, X, Wrench, Sparkles } from 'lucide-react'
-import { profile, experience, skills, education } from '../data'
+import { profile, experience, skills, education, languages, interests } from '../data'
 
 type Msg = { from: 'bot' | 'user'; text: string; tool?: string }
 
-const suggestions = ['What do you build?', 'Tell me about El-Las', 'Your tech stack?', 'Are you available?', 'Education']
+const suggestions = ['What do you build?', 'Tell me about the voice AI marketplace', 'Your tech stack?', 'Data science work?', 'Are you available?']
 
 // A tiny, local "agent": routes the question to a tool, then answers. No API calls.
 function route(q: string): { tool: string; answer: string } {
   const s = q.toLowerCase()
-  const has = (...k: string[]) => k.some((w) => s.includes(w))
+  const words = s.split(/[^a-z0-9-]+/)
+  const has = (...k: string[]) => k.some((w) => (w.includes(' ') ? s.includes(w) : words.includes(w) || (w.length > 4 && s.includes(w))))
 
-  if (has('el-las', 'ellas', 'el las', 'marketplace', 'voice'))
-    return { tool: 'get_project("El-Las")', answer: `El-Las is my current freelance project: a P2P rental & services marketplace driven by a voice AI assistant. An orchestrator agent routes to search, matchmaking and support agents (Semantic Kernel + LangChain), which reach listings, bookings and profiles through MCP servers. A RAG pipeline does semantic search over the catalogue. Backend is .NET 8 N-Layer with an Expo React Native app.` }
-  if (has('penlyzard', 'spec'))
-    return { tool: 'get_project("Penlyzard")', answer: `Penlyzard (DevNewTech, 2023–2026) automates writing functional specifications with generative AI. Agentic workflows chain analysis → drafting → validation and produce docs, diagrams and business schemas. Built with .NET 8, Blazor WASM, Azure OpenAI (GPT-4o), EF Core and MySQL, with xUnit and GitHub Actions CI/CD.` }
-  if (has('stack', 'tech', 'skill', 'language', 'tools', 'framework'))
+  if (has('marketplace', 'voice', 'rental', 'freelance project', 'el-las'))
+    return { tool: 'get_project("voice_marketplace")', answer: `My current freelance project is a peer-to-peer rental & services marketplace driven by a voice AI assistant. An orchestrator agent routes requests to search, matchmaking and support agents (Semantic Kernel + LangChain), which reach listings, bookings and profiles through MCP servers. A RAG pipeline does semantic search over the catalogue, Whisper handles speech and GPT-4o / Claude handle understanding. Backend is .NET 8 N-Layer with an Expo React Native app.` }
+  if (has('devnewtech', 'spec', 'specification', 'portal', 'document'))
+    return { tool: 'get_experience("DevNewTech")', answer: `At DevNewTech (Apr 2023 – Feb 2026) I was a Full Stack .NET & AI Engineer. I designed agentic workflows chaining analysis, drafting and validation to generate specifications, diagrams and business schemas, and built a secure document portal with RBAC (.NET, Angular). I also handled SQL Server / MySQL modelling, xUnit tests, GitHub Actions CI/CD and Azure deployments.` }
+  if (has('data', 'scientist', 'crewmeister', 'churn', 'bigquery', 'airflow', 'looker', 'kpi'))
+    return { tool: 'get_experience("Crewmeister")', answer: `As a Data Scientist Intern at Crewmeister by ATOSS Aloud GmbH (Munich, remote) I automated ETL pipelines with real-time alerts (−60% bug lifespan), built Looker Studio dashboards that added €30K in monthly revenue, cut BigQuery billing by 70% with on-demand KPI queries, and built a Weibull time-to-event RNN for churn prediction (89% concordance index).` }
+  if (has('speak', 'spoken', 'english', 'french', 'arabic', 'languages do'))
+    return { tool: 'get_profile("languages")', answer: languages.map((l) => `• ${l.name} — ${l.level}`).join('\n') }
+  if (has('stack', 'tech', 'skill', 'skills', 'tools', 'framework', 'language'))
     return { tool: 'list_skills()', answer: skills.map((g) => `${g.group}: ${g.items.slice(0, 5).join(', ')}`).join('\n') }
-  if (has('rag', 'mcp', 'agent', 'llm', 'semantic', 'langchain'))
-    return { tool: 'search_knowledge("agentic AI")', answer: `That's my core focus. I design multi-agent systems (orchestrator + specialised agents), expose business tools to agents through MCP servers, and build RAG pipelines with embeddings, vector stores and semantic search. I orchestrate GPT-4o, GPT-4o mini, Claude Sonnet, Whisper and text-embedding-3 with Semantic Kernel and LangChain.` }
+  if (has('rag', 'mcp', 'agent', 'agents', 'llm', 'semantic', 'langchain', 'ai'))
+    return { tool: 'search_knowledge("agentic AI")', answer: `That's my core focus. I design multi-agent systems (orchestrator + specialised agents), expose business tools to agents through MCP servers, and build RAG pipelines with embeddings, vector stores and semantic search. I work with Azure OpenAI, GPT-4o, Claude and Whisper through Semantic Kernel and LangChain, and I write and tune the prompts.` }
   if (has('experience', 'work', 'job', 'career', 'company', 'years'))
-    return { tool: 'get_experience()', answer: experience.map((e) => `• ${e.role} — ${e.company} (${e.project}), ${e.period}`).join('\n') }
+    return { tool: 'get_experience()', answer: `4 years in .NET and generative AI:\n` + experience.map((e) => `• ${e.role} — ${e.company}, ${e.period}`).join('\n') }
   if (has('education', 'study', 'degree', 'school', 'university'))
     return { tool: 'get_education()', answer: education.map((e) => `• ${e.title} — ${e.school}, ${e.year}`).join('\n') }
   if (has('available', 'hire', 'freelance', 'contact', 'email', 'reach', 'work with'))
@@ -32,9 +37,9 @@ function route(q: string): { tool: string; answer: string } {
     return { tool: 'greet()', answer: `Hey 👋 I'm Kais's portfolio agent. Ask me about his projects, stack, experience or availability.` }
   if (has('what do you', 'build', 'do you do', 'who are you', 'about'))
     return { tool: 'get_profile()', answer: profile.summary }
-  if (has('volunteer', 'avapacs', 'engagement'))
-    return { tool: 'get_profile("engagement")', answer: `Outside of code, I volunteer with the AVAPACS association, supporting cancer patients in Sousse.` }
-  return { tool: 'fallback()', answer: `I'm a small local agent, so I don't know that one yet 🙂 Try asking about El-Las, Penlyzard, my stack, experience, education or availability — or email ${profile.email}.` }
+  if (has('volunteer', 'avapacs', 'hobby', 'hobbies', 'interests', 'sport', 'sports'))
+    return { tool: 'get_profile("interests")', answer: `Outside of code: ${interests.join(' · ')}.` }
+  return { tool: 'fallback()', answer: `I'm a small local agent, so I don't know that one yet 🙂 Try asking about my AI projects, data science work, stack, experience or availability — or email ${profile.email}.` }
 }
 
 export default function AgentChat() {
