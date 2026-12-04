@@ -154,12 +154,6 @@ function Hero() {
               <span className="rounded-lg bg-violet-500/15 px-2 py-1 font-mono text-xs text-violet-300">v2026</span>
             </div>
           </Tilt>
-          <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }} className="absolute -left-6 top-10 hidden rounded-xl border border-white/10 bg-[#11111f]/90 px-3 py-2 font-mono text-xs text-cyan-200 shadow-xl backdrop-blur sm:block">
-            <span className="text-violet-400">await</span> agent.RunAsync()
-          </motion.div>
-          <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }} className="absolute -right-4 bottom-24 hidden rounded-xl border border-white/10 bg-[#11111f]/90 px-3 py-2 text-xs text-zinc-200 shadow-xl backdrop-blur sm:block">
-            🧠 GPT-4o · Claude
-          </motion.div>
         </motion.div>
       </div>
 
